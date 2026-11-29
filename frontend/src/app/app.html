@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Task Manager</h1>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form (ngSubmit)="add()" class="form">
+    <input [(ngModel)]="title" name="title" placeholder="Titre" required />
+    <input [(ngModel)]="description" name="description" placeholder="Description" />
+    <input type="date" [(ngModel)]="dueDate" name="dueDate" />
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <ul>
+    @for (t of tasks(); track t.id) {
+      <li [class.done]="t.completed">
+        <input type="checkbox" [checked]="t.completed" (change)="toggle(t)" />
+        <span>
+          <b>{{ t.title }}</b> {{ t.description }}
+          @if (t.dueDate) { <small>({{ t.dueDate }})</small> }
+        </span>
+        <button type="button" (click)="remove(t.id!)">🗑</button>
+      </li>
+    } @empty {
+      <li class="empty">Aucune tâche pour le moment.</li>
+    }
+  </ul>
+</div>
