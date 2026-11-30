@@ -61,3 +61,13 @@ Ouvre http://localhost:4200
 - **password authentication failed** : vérifie `backend/src/main/resources/application.properties`.
 - **Port 8080 occupé** : `sudo lsof -i :8080` puis `kill -9 <PID>`.
 - **Version de Java** : `java -version` doit afficher 17.
+
+## Lancer le projet
+
+    docker compose up --build -d
+
+- Frontend : http://localhost:4200
+- Backend : http://localhost:8082/api/tasks
+- Prometheus : http://localhost:9090
+- Grafana : http://localhost:3001 (admin / admin)
+- Jenkins : http://localhost:8081
